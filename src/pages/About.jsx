@@ -85,6 +85,32 @@ export function AboutComponent() {
                 </div>
 
                 <div className="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
+                  <h3 className="text-xl font-semibold text-red-500 mb-2">
+                    Recruitment Officer at Pantheon Inc · Full-time
+                    <span className="text-red-500 text-sm ml-2">
+                      Jul 2022 - Jun 2024
+                    </span>
+                  </h3>
+                  <p className="text-gray-400 text-sm mb-4">
+                    Bangkok, Bangkok City, Thailand
+                  </p>
+                  <ul className="space-y-3 text-gray-300">
+                    {[
+                      "Receiving and reviewing applications, managing interviews, and creating a shortlist of candidates",
+                      "Building relationships with clients",
+                      "Using social media to advertise positions, attract candidates, and build relationships with candidates and employers",
+                      "Headhunting - identifying and approaching suitable candidates who may already be in work",
+                      "Using candidate databases to find the right person for the client's vacancy",
+                    ].map((item, index) => (
+                      <li key={index} className="flex items-start">
+                        <span className="text-gray-300 mr-2">•</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
                   <h3 className="text-xl font-semibold text-red-500 mb-4">
                     Guest Service Agent at Maleewana Hotel & Resort
                     <span className="text-red-500 text-sm ml-2">

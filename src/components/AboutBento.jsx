@@ -91,6 +91,24 @@ const CAREER_DATA = [
     ]
   },
   {
+    role: "Recruitment Officer",
+    company: "Pantheon Inc · Full-time",
+    period: "Jul 2022 - Jun 2024",
+    location: "Bangkok, Bangkok City, Thailand",
+    projects: [
+      {
+        name: "Recruitment Operations",
+        highlights: [
+          "Receiving and reviewing applications, managing interviews, and creating a shortlist of candidates",
+          "Building relationships with clients",
+          "Using social media to advertise positions, attract candidates, and build relationships with candidates and employers",
+          "Headhunting - identifying and approaching suitable candidates who may already be in work",
+          "Using candidate databases to find the right person for the client's vacancy",
+        ]
+      }
+    ]
+  },
+  {
     role: "Guest Service Agent",
     company: "Maleewana Hotel & Resort",
     period: "Feb 2022 - Jun 2022",
@@ -232,6 +250,9 @@ const CareerModal = ({ isOpen, onClose }) => {
                       <div className="min-w-0 flex-1">
                         <h3 className="font-bold text-lg sm:text-xl text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 font-syne">{job.role}</h3>
                         <div className="text-cyber-cyan text-xs sm:text-sm mt-1 font-space">{job.company}</div>
+                        {job.location && (
+                          <div className="text-secondary-text text-[11px] sm:text-xs mt-1">{job.location}</div>
+                        )}
                       </div>
                       <span className="text-[10px] sm:text-xs font-space bg-cyber-cyan/10 text-cyber-cyan px-2 sm:px-3 py-1 rounded-full whitespace-nowrap w-fit border border-cyber-cyan/20 flex-shrink-0">
                         {job.period}

@@ -11,6 +11,7 @@ import XCloneImage from "../assets/x-clone.png";
 import TodoListImage from "../assets/todoList.png";
 import GoogleSearchImage from "../assets/GoogleSearch.png";
 import ProductCalcImage from "../assets/product-calculator-preview.png";
+import JobboardImage from "../assets/job-board-ai.png";
 
 // Complete projects from Portfolio.jsx with full descriptions
 const PROJECTS = [
@@ -62,14 +63,14 @@ const PROJECTS = [
   },
   {
     id: 5,
-    title: "X Clone",
-    category: "Social Media",
-    shortDesc: "Full-stack social media clone with authentication, image handling, and real-time interactions.",
-    fullDesc: "This project demonstrates full-stack capabilities, including authentication, image handling, and real-time interactions, modern web application built with Next.js.",
-    tech: ["Next.js", "Authentication", "Image Upload", "Real-time", "Full-Stack"],
-    color: "#1DA1F2",
-    image: XCloneImage,
-    link: "https://x-next-two.vercel.app/"
+    title: "AI Recruit",
+    category: "Recruitment Platform",
+    shortDesc: "Full-stack recruitment platform for candidates and companies with job posting, applicant tracking, candidate search, and resume uploads.",
+    fullDesc: "AI Recruit is a full-stack recruitment platform for both candidates and companies. It supports job posting, applicant management, candidate search, and secure resume uploads using pre-signed URLs. The frontend is built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, TanStack Query, Zustand, and React Hook Form with Zod. The backend uses Rust (Axum), SQLx, PostgreSQL, Redis, and JWT/OAuth authentication. Resume and public files are stored on Amazon S3, public assets are delivered through CloudFront, and the API integrates with AWS SDK for S3. Development infrastructure includes Docker Compose, MinIO, and Mailhog, with CI/CD via GitHub Actions plus deployments to Vercel (web) and Railway (API).",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "TanStack Query", "Zustand", "React Hook Form", "Zod", "Rust (Axum)", "SQLx", "PostgreSQL", "Redis", "JWT/OAuth", "Amazon S3", "CloudFront", "Docker Compose", "GitHub Actions"],
+    color: "#F2F2F2",
+    image: JobboardImage,
+    link: "https://job-board-ai-azure.vercel.app/"
   },
   {
     id: 6,
@@ -93,8 +94,19 @@ const PROJECTS = [
     image: GoogleSearchImage,
     link: "https://google-next-pied-mu.vercel.app/"
   },
-  {
+   {
     id: 8,
+    title: "X Clone",
+    category: "Social Media",
+    shortDesc: "Full-stack social media clone with authentication, image handling, and real-time interactions.",
+    fullDesc: "This project demonstrates full-stack capabilities, including authentication, image handling, and real-time interactions, modern web application built with Next.js.",
+    tech: ["Next.js", "Authentication", "Image Upload", "Real-time", "Full-Stack"],
+    color: "#1DA1F2",
+    image: XCloneImage,
+    link: "https://x-next-two.vercel.app/"
+  },
+  {
+    id: 9,
     title: "Price Calculator",
     category: "Utility",
     shortDesc: "Product price calculator built with vanilla HTML, CSS, and JavaScript.",
@@ -104,6 +116,7 @@ const PROJECTS = [
     image: ProductCalcImage,
     link: "https://product-price-calculator-chi.vercel.app/"
   }
+
 ];
 
 const ProjectCard = ({ project, onClick }) => {
@@ -148,6 +161,76 @@ const ProjectCard = ({ project, onClick }) => {
 
 // Project Modal
 const ProjectModal = ({ project, isOpen, onClose }) => {
+  const modalRef = useRef(null);
+  const contentRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const modalEl = modalRef.current;
+    const contentEl = contentRef.current;
+    if (!modalEl || !contentEl) return;
+
+    const canScroll = () => contentEl.scrollHeight > contentEl.clientHeight;
+    const getMaxScrollTop = () => contentEl.scrollHeight - contentEl.clientHeight;
+    const normalizeWheelDelta = (event) => {
+      if (event.deltaMode === 1) return event.deltaY * 16;
+      if (event.deltaMode === 2) return event.deltaY * contentEl.clientHeight;
+      return event.deltaY;
+    };
+    const scrollByDelta = (deltaY) => {
+      if (!canScroll()) return false;
+
+      const currentTop = contentEl.scrollTop;
+      const nextTop = Math.min(getMaxScrollTop(), Math.max(0, currentTop + deltaY));
+
+      if (nextTop === currentTop) return false;
+      contentEl.scrollTop = nextTop;
+      return true;
+    };
+
+    const handleWheel = (event) => {
+      if (event.ctrlKey) return;
+
+      const deltaY = normalizeWheelDelta(event);
+      if (deltaY === 0) return;
+
+      const didScroll = scrollByDelta(deltaY);
+      if (didScroll || canScroll()) {
+        event.preventDefault();
+      }
+    };
+
+    let touchY = 0;
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      touchY = event.touches[0]?.clientY ?? 0;
+    };
+    const handleTouchMove = (event) => {
+      if (event.touches.length !== 1) return;
+      const currentY = event.touches[0]?.clientY ?? touchY;
+      const deltaY = touchY - currentY;
+      if (deltaY === 0) return;
+
+      const didScroll = scrollByDelta(deltaY);
+      touchY = currentY;
+
+      if (didScroll || canScroll()) {
+        event.preventDefault();
+      }
+    };
+
+    modalEl.addEventListener("wheel", handleWheel, { passive: false });
+    modalEl.addEventListener("touchstart", handleTouchStart, { passive: true });
+    modalEl.addEventListener("touchmove", handleTouchMove, { passive: false });
+
+    return () => {
+      modalEl.removeEventListener("wheel", handleWheel);
+      modalEl.removeEventListener("touchstart", handleTouchStart);
+      modalEl.removeEventListener("touchmove", handleTouchMove);
+    };
+  }, [isOpen, project?.id]);
+
   if (!isOpen || !project) return null;
 
   return (
@@ -155,21 +238,22 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] flex items-start md:items-center justify-center p-4 md:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
 
       <motion.div
+        ref={modalRef}
         initial={{ scale: 0.9, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.9, opacity: 0, y: 20 }}
         transition={{ type: "spring", damping: 25, stiffness: 300 }}
-        className="relative bg-obsidian border border-glass-border rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl"
+        className="relative bg-obsidian border border-glass-border rounded-3xl max-w-4xl w-full h-[90vh] max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Image */}
-        <div className="relative h-64 md:h-80">
+        <div className="relative h-64 md:h-80 shrink-0">
           <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent" />
 
@@ -191,7 +275,10 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
         </div>
 
         {/* Content */}
-        <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(90vh-320px)]">
+        <div
+          ref={contentRef}
+          className="flex-1 min-h-0 p-6 md:p-8 overflow-y-auto overscroll-contain touch-pan-y [scrollbar-gutter:stable] [scroll-behavior:smooth] [-webkit-overflow-scrolling:touch]"
+        >
           {/* Description */}
           <p className="text-secondary-text text-lg leading-relaxed mb-6">
             {project.fullDesc}
@@ -238,7 +325,10 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
 
 export const ProjectGallery = () => {
   const targetRef = useRef(null);
+  const stickyViewportRef = useRef(null);
+  const trackRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [desktopScrollDistance, setDesktopScrollDistance] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: targetRef,
@@ -253,14 +343,85 @@ export const ProjectGallery = () => {
     return () => window.removeEventListener('resize', checkDesktop);
   }, []);
 
-  // Extended scroll for 8 projects
-  const x = useTransform(scrollYProgress, [0, 1], ["1%", "-85%"]);
+  useEffect(() => {
+    if (!isDesktop) {
+      setDesktopScrollDistance(0);
+      return;
+    }
+
+    const measureScrollDistance = () => {
+      const viewportEl = stickyViewportRef.current;
+      const trackEl = trackRef.current;
+      if (!viewportEl || !trackEl) return;
+
+      const overflowX = Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth);
+      setDesktopScrollDistance(Math.ceil(overflowX));
+    };
+
+    measureScrollDistance();
+    const rafId = requestAnimationFrame(measureScrollDistance);
+    window.addEventListener('resize', measureScrollDistance);
+
+    let resizeObserver;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(measureScrollDistance);
+      resizeObserver.observe(stickyViewportRef.current);
+      resizeObserver.observe(trackRef.current);
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', measureScrollDistance);
+      if (resizeObserver) resizeObserver.disconnect();
+    };
+  }, [isDesktop]);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const { body, documentElement } = document;
+    const scrollY = window.scrollY;
+    const originalStyles = {
+      bodyOverflow: body.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyWidth: body.style.width,
+      bodyPaddingRight: body.style.paddingRight,
+      htmlOverflow: documentElement.style.overflow
+    };
+    const scrollbarWidth = window.innerWidth - documentElement.clientWidth;
+
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    documentElement.style.overflow = "hidden";
+
+    return () => {
+      body.style.overflow = originalStyles.bodyOverflow;
+      body.style.position = originalStyles.bodyPosition;
+      body.style.top = originalStyles.bodyTop;
+      body.style.width = originalStyles.bodyWidth;
+      body.style.paddingRight = originalStyles.bodyPaddingRight;
+      documentElement.style.overflow = originalStyles.htmlOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [selectedProject]);
+
+  const x = useTransform(scrollYProgress, [0, 1], [0, -desktopScrollDistance]);
+  const sectionStyle = isDesktop
+    ? { height: `calc(100vh + ${desktopScrollDistance}px)` }
+    : undefined;
 
   return (
     <>
-      <section ref={targetRef} className="relative h-auto md:h-[400vh] bg-obsidian py-20 md:py-0">
-        <div className="relative md:sticky md:top-0 flex h-auto md:h-screen items-center overflow-x-auto md:overflow-hidden no-scrollbar">
-          <motion.div style={{ x: isDesktop ? x : 0 }} className="flex gap-8 md:gap-12 px-8 md:px-24">
+      <section ref={targetRef} style={sectionStyle} className="relative h-auto bg-obsidian py-20 md:py-0">
+        <div ref={stickyViewportRef} className="relative md:sticky md:top-0 flex h-auto md:h-screen items-center overflow-x-auto md:overflow-hidden no-scrollbar">
+          <motion.div ref={trackRef} style={{ x: isDesktop ? x : 0 }} className="flex gap-8 md:gap-12 px-8 md:px-24">
             {/* Header */}
             <div className="flex flex-col justify-center min-w-[300px] md:min-w-[400px]">
               <h2 className="text-5xl md:text-8xl font-syne font-black text-transparent stroke-text" style={{ WebkitTextStroke: '2px #333' }}>
