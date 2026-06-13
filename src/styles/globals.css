@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-instrument), var(--font-thai), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-soft: var(--text-soft);
+  --color-bg: var(--bg-main);
+  --color-panel: var(--bg-panel);
+  --color-invert: var(--bg-invert);
+  --color-invert-text: var(--bg-main);
+  --color-line: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-olive: var(--accent-2);
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+}
+
+/* ---------- Theme: Warm Paper (default) ---------- */
+:root,
+[data-theme="paper"] {
+  --text-main: #111111;
+  --text-muted: #77736a;
+  --text-soft: #a39e93;
+
+  --bg-main: #f7f5f0;
+  --bg-panel: #fffefb;
+  --bg-invert: #111111;
+
+  --line-soft: rgba(17, 17, 17, 0.08);
+  --line-strong: rgba(17, 17, 17, 0.18);
+
+  --accent: #8a7a52;
+  --accent-2: #2f3a32;
+
+  color-scheme: light;
+}
+
+/* ---------- Theme: Graphite ---------- */
+[data-theme="graphite"] {
+  --text-main: #ece9e2;
+  --text-muted: #9b978e;
+  --text-soft: #6e6b64;
+
+  --bg-main: #161616;
+  --bg-panel: #1e1e1d;
+  --bg-invert: #ece9e2;
+
+  --line-soft: rgba(236, 233, 226, 0.1);
+  --line-strong: rgba(236, 233, 226, 0.24);
+
+  --accent: #b3a274;
+  --accent-2: #97a89c;
+
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  transition: background-color 280ms ease, color 280ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-main);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* mono section labels */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  :root,
+  [data-theme="graphite"] {
+    --text-main: #000;
+    --text-muted: #444;
+    --text-soft: #666;
+    --bg-main: #fff;
+    --bg-panel: #fff;
+    --line-soft: rgba(0, 0, 0, 0.2);
+    --line-strong: rgba(0, 0, 0, 0.4);
+    --accent: #000;
+    --accent-2: #000;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+}

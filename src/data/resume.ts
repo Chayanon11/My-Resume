@@ -1,0 +1,150 @@
+import type { Bi } from "./types";
+
+export const profile = {
+  name: "CHAYANON BHARASARN",
+  shortName: "Chayanon B.",
+  title: {
+    en: "MIS / GIS / Full-stack Developer",
+    th: "MIS / GIS / Full-stack Developer",
+  } satisfies Bi,
+  tagline: {
+    en: "I build operational systems, map-based tools, and internal platforms — with clean data structure underneath.",
+    th: "ผมทำระบบงานจริงในองค์กร เครื่องมือบนแผนที่ และแพลตฟอร์มภายใน โดยเริ่มจากโครงสร้างข้อมูลที่สะอาดก่อนเสมอ",
+  } satisfies Bi,
+  intro: {
+    en: "Think of me as the person you call when messy data and a real workflow need to become a tool people actually use. I started coding in 2023, and since then I've shipped GIS systems for the Bangkok Fire Department, document automation for enterprises, and a government audit platform.",
+    th: "ถ้าให้เล่าสั้น ๆ ผมคือคนที่รับข้อมูลยุ่ง ๆ กับ workflow จริงมาแปลงเป็นเครื่องมือที่คนใช้งานได้จริง เริ่มเขียนโค้ดจริงจังปี 2023 จากนั้นก็ได้ทำระบบแผนที่ให้ดับเพลิงกรุงเทพฯ ระบบสร้างเอกสารอัตโนมัติให้องค์กร และระบบตรวจสอบภาครัฐมาแล้ว",
+  } satisfies Bi,
+  location: {
+    en: "Bangkok, Thailand · GMT+7",
+    th: "กรุงเทพฯ ประเทศไทย · GMT+7",
+  } satisfies Bi,
+  status: {
+    en: "BUILDING SYSTEMS",
+    th: "กำลังสร้างระบบ",
+  } satisfies Bi,
+  currentStack: "NEXT / .NET / NODE / POSTGRES",
+  email: "neung0511@gmail.com",
+  github: "https://github.com/Chayanon11",
+  linkedin: "https://www.linkedin.com/in/chayanon-bharasarn-a516b8246/",
+  resumePdf: "/CHAYANON_CV.pdf",
+  photo: "/about/my-photo-1.jpg",
+};
+
+/** Every label / button / section heading on the site, in both languages. */
+export const ui = {
+  nav: {
+    about: { en: "About", th: "เกี่ยวกับ" },
+    work: { en: "Selected Work", th: "ผลงานที่คัดมา" },
+    experience: { en: "Experience", th: "ประสบการณ์" },
+    stack: { en: "Technical Stack", th: "สแต็กที่ใช้" },
+    contact: { en: "Contact", th: "ติดต่อ" },
+  },
+  hero: {
+    pressCmdK: { en: "Press ⌘K to explore", th: "กด ⌘K เพื่อสำรวจ" },
+    statusLabel: { en: "STATUS", th: "สถานะ" },
+    locationLabel: { en: "LOCATION", th: "ที่อยู่" },
+    stackLabel: { en: "STACK", th: "สแต็ก" },
+    availability: { en: "OPEN TO WORK", th: "พร้อมรับงาน" },
+  },
+  sections: {
+    about: { en: "ABOUT", th: "เกี่ยวกับผม" },
+    cases: { en: "SELECTED CASE FILES", th: "แฟ้มผลงานที่คัดมา" },
+    stack: { en: "STACK LEDGER", th: "บัญชีสแต็ก" },
+    timeline: { en: "SYSTEM LOG", th: "บันทึกระบบ" },
+    experience: { en: "EXPERIENCE", th: "ประสบการณ์ทำงาน" },
+    interests: { en: "BEYOND CODE", th: "นอกเหนือจากโค้ด" },
+    metrics: { en: "PROOF / METRICS", th: "ตัวเลขยืนยัน" },
+    principles: { en: "OPERATING PRINCIPLES", th: "หลักการทำงาน" },
+    contact: { en: "CONTACT", th: "ติดต่อ" },
+  },
+  about: {
+    introLabel: { en: "Introduction", th: "แนะนำตัว" },
+    locationLabel: { en: "Based in", th: "อยู่ที่" },
+    statusLabel: { en: "Status", th: "สถานะ" },
+    downloadCV: { en: "Download CV", th: "ดาวน์โหลด CV" },
+    available: { en: "Available for work", th: "พร้อมรับงาน" },
+  },
+  caseCard: {
+    role: { en: "Role", th: "บทบาท" },
+    built: { en: "Built", th: "สิ่งที่ทำ" },
+    stack: { en: "Stack", th: "สแต็ก" },
+    signal: { en: "Signal", th: "จุดเด่น" },
+    openCase: { en: "Open case file", th: "เปิดแฟ้มงาน" },
+  },
+  caseDrawer: {
+    problem: { en: "Problem", th: "โจทย์" },
+    built: { en: "What I built", th: "สิ่งที่ผมทำ" },
+    impact: { en: "Impact", th: "ผลลัพธ์" },
+    decisions: { en: "Decision notes", th: "บันทึกการตัดสินใจ" },
+    decision: { en: "Decision", th: "ตัดสินใจ" },
+    reason: { en: "Reason", th: "เหตุผล" },
+    storyLens: { en: "Story", th: "เรื่องเล่า" },
+    systemLens: { en: "System", th: "ระบบ" },
+    openFullCase: { en: "Open full case page", th: "เปิดหน้าแฟ้มเต็ม" },
+    visitLive: { en: "Visit live", th: "ดูของจริง" },
+    close: { en: "Close", th: "ปิด" },
+    stamp: { en: "VERIFIED SYSTEM NOTE", th: "VERIFIED SYSTEM NOTE" },
+  },
+  stack: {
+    levels: {
+      production: { en: "USED IN PRODUCTION", th: "ใช้จริงใน PRODUCTION" },
+      scratch: { en: "BUILT FROM SCRATCH", th: "สร้างเองตั้งแต่ศูนย์" },
+      pressure: { en: "DEBUGGED UNDER PRESSURE", th: "เคยดีบักตอนไฟลนก้น" },
+      learning: { en: "LEARNING / EXPERIMENTING", th: "กำลังเรียนรู้ / ทดลอง" },
+    },
+  },
+  timeline: {
+    all: { en: "All", th: "ทั้งหมด" },
+    tags: {
+      frontend: { en: "Frontend", th: "Frontend" },
+      backend: { en: "Backend", th: "Backend" },
+      database: { en: "Database", th: "Database" },
+      devops: { en: "DevOps", th: "DevOps" },
+      gis: { en: "GIS", th: "GIS" },
+    },
+  },
+  contact: {
+    headline: {
+      en: "Let's build something operational, clean, and useful.",
+      th: "มาสร้างอะไรที่ใช้งานจริง สะอาด และมีประโยชน์ด้วยกันครับ",
+    },
+    email: { en: "Email", th: "อีเมล" },
+    copyEmail: { en: "Copy email", th: "คัดลอกอีเมล" },
+    emailCopied: { en: "Email copied to clipboard", th: "คัดลอกอีเมลแล้ว" },
+    github: { en: "GitHub", th: "GitHub" },
+    linkedin: { en: "LinkedIn", th: "LinkedIn" },
+    resume: { en: "Resume PDF", th: "เรซูเม่ PDF" },
+    viewJson: { en: "View Resume JSON", th: "ดู Resume JSON" },
+    printMode: { en: "Print version", th: "เวอร์ชันสำหรับพิมพ์" },
+  },
+  command: {
+    placeholder: { en: "Type a command or search…", th: "พิมพ์คำสั่งหรือค้นหา…" },
+    empty: { en: "No results found.", th: "ไม่พบผลลัพธ์" },
+    navigate: { en: "Navigate", th: "ไปยังส่วน" },
+    actions: { en: "Actions", th: "การทำงาน" },
+    caseFiles: { en: "Case Files", th: "แฟ้มผลงาน" },
+    goAbout: { en: "Go to About", th: "ไปที่เกี่ยวกับผม" },
+    goWork: { en: "Go to Selected Work", th: "ไปที่ผลงานที่คัดมา" },
+    goExperience: { en: "Go to Experience", th: "ไปที่ประสบการณ์ทำงาน" },
+    goStack: { en: "Go to Technical Stack", th: "ไปที่สแต็กที่ใช้" },
+    goTimeline: { en: "Go to Timeline", th: "ไปที่ไทม์ไลน์" },
+    goContact: { en: "Go to Contact", th: "ไปที่ติดต่อ" },
+    copyEmail: { en: "Copy Email", th: "คัดลอกอีเมล" },
+    downloadPdf: { en: "Download PDF Resume", th: "ดาวน์โหลดเรซูเม่ PDF" },
+    switchTheme: { en: "Switch Theme", th: "สลับธีม" },
+    switchLang: { en: "ภาษาไทย / English", th: "English / ภาษาไทย" },
+    openCase: { en: "Open Case", th: "เปิดแฟ้ม" },
+  },
+  theme: {
+    paper: { en: "Paper", th: "Paper" },
+    graphite: { en: "Graphite", th: "Graphite" },
+    system: { en: "System", th: "System" },
+  },
+  footer: {
+    builtWith: {
+      en: "Chayanon OS — Minimal Resume System",
+      th: "Chayanon OS — Minimal Resume System",
+    },
+  },
+} as const;
