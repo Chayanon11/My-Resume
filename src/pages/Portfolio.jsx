@@ -9,6 +9,7 @@ import TaxiImage from "../assets/taxi.png";
 import xImage from "../assets/x-clone.png";
 import PosImage from "../assets/POS-Cashier.png"
 import MapTools from "../assets/map-tools-drawning.png"
+import JPRungRuangImage from "../assets/JP-landingpage-next.png"
 
 export function PortfolioComponent() {
   return (
@@ -108,6 +109,28 @@ export function PortfolioComponent() {
           </a>
         </div>
 
+
+        <div className="project-card bg-white bg-opacity-20 rounded-lg shadow-lg p-5">
+          <a
+            href="https://www.jp-rungruang.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            <img
+              src={JPRungRuangImage}
+              alt="JP Rungruang"
+              className="rounded-lg mb-4"
+            />
+            <h2 className="text-lg font-bold">JP Rungruang - Landing Page</h2>
+            <p className="text-md text-gray-300">
+              This project is a Company lanading page website. JP Rungruang is a construction company.
+              This website was built using Next.js and Tailwind CSS.
+            </p>
+          </a>
+        </div>
+
+
+
+
         <div className="project-card bg-white bg-opacity-20 rounded-lg shadow-lg p-5">
           <a
             href="https://todo-list-zeta-blue.vercel.app/"
@@ -165,6 +188,9 @@ export function PortfolioComponent() {
           </a>
         </div>
 
+
+
+
         <div className="project-card bg-white bg-opacity-20 rounded-lg shadow-lg p-5">
           <a
             href="https://product-price-calculator-chi.vercel.app/"
@@ -182,6 +208,33 @@ export function PortfolioComponent() {
             </p>
           </a>
         </div>
+
+        <div className="project-card bg-white bg-opacity-20 rounded-lg shadow-lg p-5">
+          <a
+            href="https://product-price-calculator-chi.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer">
+            <img
+              src={ProductCaluculateImage}
+              alt="Product Price Calculate"
+              className="rounded-lg mb-4"
+            />
+            <h2 className="text-lg font-bold">Product Price Calculate</h2>
+            <p className="text-md text-gray-300">
+              This project using HTML,CSS,JavaScript to calculate the price of
+              the product.
+            </p>
+          </a>
+        </div>
+
+
+
+
+
+
+
+
+
       </div>
 
       <div className="flex justify-center mt-10">

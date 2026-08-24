@@ -12,6 +12,8 @@ import TodoListImage from "../assets/todoList.png";
 import GoogleSearchImage from "../assets/GoogleSearch.png";
 import ProductCalcImage from "../assets/product-calculator-preview.png";
 import JobboardImage from "../assets/job-board-ai.png";
+import JPRungRuangImage from "../assets/JP-landingpage-next.png";
+import DigiOneImage from "../assets/digione-practice-project.png";
 
 // Complete projects from Portfolio.jsx with full descriptions
 const PROJECTS = [
@@ -61,8 +63,35 @@ const PROJECTS = [
     image: TaxiImage,
     link: "https://taxi-booking-nextjs-nu.vercel.app/"
   },
+
   {
     id: 5,
+    title: "JP-Rungruang",
+    category: "Company Landing Page",
+    shortDesc: "A corporate landing page for JP Rungruang Construction Co., Ltd. — a Thai construction firm with 50+ delivered projects across residential, commercial, government, and infrastructure sectors.",
+    fullDesc: "A full corporate website for เจ พี รุ่งเรือง คอนสตรัคชั่น จำกัด, a construction company with an extensive portfolio of 50+ completed projects. Features a dynamic bento-grid portfolio gallery with category filtering, individual project detail pages with image galleries, animated hero carousel, staggered text & fade-in scroll animations via Framer Motion, a Zod-validated JSON-driven content system for easy non-developer updates, contact form with React Hook Form + Zod validation, Google Maps embed, and responsive mobile-first design. Deployed on Vercel with automatic CI/CD on push.",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Zod", "React Hook Form"],
+    color: "#F2F2F2",
+    image: JPRungRuangImage,
+    link: "https://www.jp-rungruang.com/"
+  },
+
+
+  {
+    id: 6,
+    title: "DigiTamer Arena",
+    category: "Browser Game and Android",
+    shortDesc: "A real-time multiplayer auto-battler inspired by Digital Tamers, featuring server-authoritative battle logic, GPU-accelerated sprite rendering, and cross-platform play via browser and Android.",
+    fullDesc: "DigiTamer Arena is a multiplayer auto-battler game where players build teams of digital monsters and battle in real-time. It features a server-authoritative turn engine with elemental type matchups, GPU-accelerated 2D rendering with PixiJS, WebSocket-based multiplayer via Socket.IO with room management and bot matchmaking, and cross-platform support on both browser and Android through Capacitor. Game assets were reverse-engineered from the original APK using custom Python extraction pipelines.",
+    tech: ["Vanilla JS", "Vite", "PixiJS", "Socket.IO", "Fastify", "Node.js", "Capacitor"],
+    color: "#F2F2F2",
+    image: DigiOneImage,
+    link: "https://client-jade-one-80.vercel.app/"
+  },
+
+
+  {
+    id: 7,
     title: "AI Recruit",
     category: "Recruitment Platform",
     shortDesc: "Full-stack recruitment platform for candidates and companies with job posting, applicant tracking, candidate search, and resume uploads.",
@@ -73,7 +102,7 @@ const PROJECTS = [
     link: "https://job-board-ai-azure.vercel.app/"
   },
   {
-    id: 6,
+    id: 8,
     title: "Todo List",
     category: "Productivity",
     shortDesc: "Task management app built with Next.js, Tailwind CSS, Prisma, and MongoDB.",
@@ -84,7 +113,7 @@ const PROJECTS = [
     link: "https://todo-list-zeta-blue.vercel.app/"
   },
   {
-    id: 7,
+    id: 9,
     title: "Google Clone",
     category: "Search Engine",
     shortDesc: "Google Search clone for web and image search using Google API.",
@@ -94,8 +123,8 @@ const PROJECTS = [
     image: GoogleSearchImage,
     link: "https://google-next-pied-mu.vercel.app/"
   },
-   {
-    id: 8,
+  {
+    id: 10,
     title: "X Clone",
     category: "Social Media",
     shortDesc: "Full-stack social media clone with authentication, image handling, and real-time interactions.",
@@ -106,7 +135,7 @@ const PROJECTS = [
     link: "https://x-next-two.vercel.app/"
   },
   {
-    id: 9,
+    id: 11,
     title: "Price Calculator",
     category: "Utility",
     shortDesc: "Product price calculator built with vanilla HTML, CSS, and JavaScript.",
@@ -116,6 +145,7 @@ const PROJECTS = [
     image: ProductCalcImage,
     link: "https://product-price-calculator-chi.vercel.app/"
   }
+
 
 ];
 
